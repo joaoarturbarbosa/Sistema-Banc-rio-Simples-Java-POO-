@@ -1,0 +1,92 @@
+import java.util.Scanner;
+ 
+public class Main {
+ 
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+ 
+        
+        ContaBancaria conta = null;
+ 
+        int opcao = -1;
+ 
+        
+        while (opcao != 0) {
+            System.out.println("\n===== SISTEMA BANCÁRIO SIMPLES =====");
+            System.out.println("1 - Criar conta");
+            System.out.println("2 - Consultar saldo");
+            System.out.println("3 - Depositar");
+            System.out.println("4 - Sacar");
+            System.out.println("5 - Mostrar informações da conta");
+            System.out.println("0 - Sair");
+            System.out.print("Escolha uma opção: ");
+ 
+            
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                System.out.println("Por favor, digite um número válido!");
+                scanner.next(); 
+                continue; 
+            }
+ 
+            if (opcao == 1) {
+                
+                scanner.nextLine(); 
+ 
+                System.out.print("Digite o nome do titular: ");
+                String nome = scanner.nextLine();
+ 
+                System.out.print("Digite o número da conta: ");
+                String numero = scanner.nextLine();
+ 
+                conta = new ContaBancaria(nome, numero);
+                System.out.println("Conta criada com sucesso!");
+ 
+            } else if (opcao == 2) {
+               
+                if (conta == null) {
+                    System.out.println("Nenhuma conta criada ainda! Escolha a opção 1 primeiro.");
+                } else {
+                    System.out.println("Seu saldo atual é: R$ " + conta.getSaldo());
+                }
+ 
+            } else if (opcao == 3) {
+               
+                if (conta == null) {
+                    System.out.println("Nenhuma conta criada ainda! Escolha a opção 1 primeiro.");
+                } else {
+                    System.out.print("Digite o valor para depósito: ");
+                    double valor = scanner.nextDouble();
+                    conta.depositar(valor);
+                }
+ 
+            } else if (opcao == 4) {
+                
+                if (conta == null) {
+                    System.out.println("Nenhuma conta criada ainda! Escolha a opção 1 primeiro.");
+                } else {
+                    System.out.print("Digite o valor para saque: ");
+                    double valor = scanner.nextDouble();
+                    conta.sacar(valor);
+                }
+ 
+            } else if (opcao == 5) {
+                
+                if (conta == null) {
+                    System.out.println("Nenhuma conta criada ainda! Escolha a opção 1 primeiro.");
+                } else {
+                    conta.mostrarInformacoes();
+                }
+ 
+            } else if (opcao == 0) {
+                System.out.println("Saindo do sistema... Até logo!");
+ 
+            } else {
+                System.out.println("Opção inválida! Tente novamente.");
+            }
+        }
+ 
+        scanner.close();
+    }
+}
